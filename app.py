@@ -1,6 +1,6 @@
 """talktü — Financial Cockpit
 Prepared by Zacharie Hossana Dayang, Finance Associate Intern, talktü
-Run: streamlit run app.py  (requires talktu_financial_model(1).xlsx, sheet "P&L Summary")
+Run: streamlit run app.py  (requires talktu_budget_2027.xlsx, sheet "P&L Summary")
 """
 
 import re
@@ -56,7 +56,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-FILE_PATH = "talktu_financial_model(1).xlsx"
+FILE_PATH = "talktu_budget_2027.xlsx"
 SHEET_NAME = "P&L Summary"
 
 ROW_LABELS = {
@@ -98,7 +98,7 @@ def find_months_row(raw: pd.DataFrame) -> int:
         hits = sum(1 for v in row_vals if pd.notna(v) and MONTH_PATTERN.match(str(v).strip()))
         if hits >= 6:
             return i
-    raise ValueError("Ligne des mois introuvable (attendu type 'Aug-26').")
+    raise ValueError("Ligne des mois introuvable (attendu type 'Jan-27').")
 
 
 @st.cache_data
@@ -255,7 +255,7 @@ try:
     funding_gap = max(0, -df["Cash Balance"].min())
 
     st.title("talktü — Financial Cockpit")
-    st.caption("Aug 2026 – Jul 2027")
+    st.caption("Jan 2027 – Dec 2027")
 
     if is_real:
         st.success("Data Mode: Real / confirmed data.")
@@ -340,7 +340,7 @@ try:
             st.caption("Straight-line trend on 12 months of real data, with a normal error band.")
 
         forecast, error_band, monthly_trend = linear_forecast(df["Total Revenue"].values, n_future=6)
-        future_months = ["Aug-27", "Sep-27", "Oct-27", "Nov-27", "Dec-27", "Jan-28"]
+        future_months = ["Jan-28", "Feb-28", "Mar-28", "Apr-28", "May-28", "Jun-28"]
 
         fig = go.Figure()
         fig.add_trace(go.Scatter(x=list(df["Month"]), y=list(df["Total Revenue"]),
